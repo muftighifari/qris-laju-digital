@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laju Digital — Pembayaran QRIS Dinamis</title>
+  <meta name="description" content="Generator dan Halaman Pembayaran QRIS Dinamis Resmi Laju Digital (Laju Ads & Laju Pay). Generate QRIS sesuai nominal secara instan." />
+  <meta name="theme-color" content="#0B1933" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- QR Generator (Primary + Fallback CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"
+          onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';document.head.appendChild(s);"></script>
+  <!-- jsQR for Optional Static QRIS Image Scanning -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+
+  <style>
+    :root {
+      --navy-950: #060E1F;
+      --navy-900: #0B1933;
+      --navy-800: #112447;
+      --navy-700: #1B3563;
+      --blue: #2563EB;
+      --pink: #F43F7E;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 20px 45px -12px rgba(6, 14, 31, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(244, 63, 126, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.10), transparent 42%),
+        var(--navy-950);
+      color: #F8FAFC;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Brand Tri-color Gradient Bar */
+    .brand-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 50%, var(--amber) 100%);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 25, 51, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #132A52, #0B1933);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Admin 2-Column Layout */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(17, 36, 71, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel + .panel {
+      margin-top: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--slate-400);
+      margin-top: 2px;
+    }
+
+    /* Inputs */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+
+    .nominal-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nominal-prefix {
+      position: absolute;
+      left: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--amber);
+      pointer-events: none;
+    }
+
+    .input-nominal {
+      width: 100%;
+      background: rgba(6, 14, 31, 0.72);
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      border-radius: var(--radius-md);
+      padding: 15px 46px 15px 54px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-nominal:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--slate-300);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+
+    .clear-btn:hover { background: rgba(244, 63, 126, 0.28); color: #fff; }
+
+    .input-text, .select-box, .textarea-box {
+      width: 100%;
+      background: rgba(6, 14, 31, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: #F8FAFC;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .input-text:focus, .select-box:focus, .textarea-box:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    .input-text::placeholder, .textarea-box::placeholder { color: var(--slate-500); }
+
+    /* Quick Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      background: rgba(37, 99, 235, 0.24);
+      border-color: rgba(59, 130, 246, 0.55);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--blue), #1D4ED8);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .fee-row {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--slate-400);
+      margin-top: 6px;
+    }
+
+    /* Payment Card Preview */
+    .sticky-col {
+      position: sticky;
+      top: 88px;
+    }
+
+    .qris-card {
+      background: #FFFFFF;
+      color: var(--slate-900);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .qris-card-head {
+      background: linear-gradient(135deg, #0B1933 0%, #132952 100%);
+      color: #FFFFFF;
+      padding: 20px 22px 18px;
+      position: relative;
+    }
+
+    .qris-card-head::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 50%, var(--amber) 100%);
+    }
+
+    .card-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .card-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .card-brand-sub {
+      font-size: 11px;
+      color: #93C5FD;
+      font-weight: 500;
+    }
+
+    .qris-pill {
+      background: #FFFFFF;
+      color: #0B1933;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .qris-pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #DC2626;
+    }
+
+    .qris-card-body {
+      padding: 20px 22px 22px;
+      text-align: center;
+    }
+
+    .merchant-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0B1933;
+      letter-spacing: -0.01em;
+    }
+
+    .merchant-meta {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .amount-box {
+      margin: 14px auto 16px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+
+    .amount-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+
+    .amount-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0B1933;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .amount-breakdown {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    .note-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .qr-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin: 4px auto 14px;
+    }
+
+    .qr-stage canvas {
+      display: block;
+      width: 248px;
+      height: 248px;
+      image-rendering: pixelated;
+    }
+
+    .qr-badge-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+      margin-bottom: 10px;
+    }
+
+    .qr-badge-mode.static {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #FDE68A;
+    }
+
+    .supported-apps {
+      font-size: 11px;
+      color: var(--slate-500);
+      border-top: 1px dashed #E2E8F0;
+      padding-top: 12px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* Action Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--pink) 0%, #E11D48 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(244, 63, 126, 0.45);
+    }
+
+    .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-emerald:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-full { grid-column: 1 / -1; }
+
+    /* Collapsible Details / Accordion */
+    details.accordion {
+      background: rgba(17, 36, 71, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: var(--radius-md);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    details.accordion summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #E2E8F0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.accordion summary::-webkit-details-marker { display: none; }
+
+    details.accordion summary::after {
+      content: '▾';
+      font-size: 14px;
+      color: var(--slate-400);
+      transition: transform 0.2s ease;
+    }
+
+    details.accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 16px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(148, 163, 184, 0.4);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: rgba(6, 14, 31, 0.45);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--blue);
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .dropzone p { font-size: 13px; color: #CBD5E1; }
+    .dropzone small { font-size: 11.5px; color: var(--slate-400); }
+
+    /* TLV Table */
+    .tlv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .tlv-table th, .tlv-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    .tlv-table th {
+      color: var(--slate-400);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .tlv-val {
+      word-break: break-all;
+      color: #E2E8F0;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(37, 99, 235, 0.25);
+      color: #93C5FD;
+      font-weight: 700;
+    }
+
+    /* Customer Checkout Mode */
+    .checkout-wrap {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .checkout-header-note {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .checkout-header-note h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .checkout-header-note p {
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 4px;
+    }
+
+    .steps-box {
+      background: rgba(17, 36, 71, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .steps-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .steps-box ol {
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--slate-300);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Modal / Fullscreen Cashier */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 14, 31, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .cashier-box {
+      background: #FFFFFF;
+      color: #0B1933;
+      border-radius: 28px;
+      padding: 28px 26px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: #E2E8F0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 16px 20px 32px;
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    footer a {
+      color: #93C5FD;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
+      .topbar-inner { padding: 12px 16px; }
+      .status-pill { display: none; }
+      .two-col, .fee-row { grid-template-columns: 1fr; }
+      .amount-value { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="?" class="brand-lockup">
+        <div class="logo-wrap" id="headerLogoWrap"></div>
+        <div>
+          <div class="brand-title">
+            <span id="headerBrandName">Laju Digital</span>
+            <span class="brand-badge" id="modeBadge">QRIS Dinamis</span>
+          </div>
+          <div class="brand-sub" id="headerBrandSub">Laju Ads &amp; Laju Pay • Pembayaran Resmi</div>
+        </div>
+      </a>
+
+      <div class="topbar-actions" id="adminTopActions">
+        <span class="status-pill" id="qrisSourcePill">
+          <span class="status-dot"></span>
+          <span id="qrisSourceLabel">QRIS Resmi Aktif</span>
+        </span>
+        <button class="btn-ghost" type="button" id="btnCashierTop" title="Mode Kasir Layar Penuh">
+          ⛶ Layar Penuh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ADMIN GENERATOR VIEW ==================== -->
+    <div id="adminView" class="admin-grid">
+      <!-- Left Column: Controls -->
+      <div>
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">⚡ Buat QRIS Dinamis Instan</div>
+              <div class="panel-sub">Masukkan nominal transfer, QR langsung ter-update otomatis &amp; siap kirim ke WhatsApp.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="inputNominal">Nominal Pembayaran (IDR)</label>
+              <span class="hint" style="margin:0;">Kosongkan jika ingin QRIS statis</span>
+            </div>
+            <div class="nominal-box">
+              <span class="nominal-prefix">Rp</span>
+              <input id="inputNominal" class="input-nominal" type="text" inputmode="numeric" placeholder="0" autocomplete="off" />
+              <button class="clear-btn" type="button" id="btnClearNominal" title="Kosongkan nominal">✕</button>
+            </div>
+            <div class="chips" id="presetChips">
+              <button class="chip" type="button" data-val="50000">Rp 50rb</button>
+              <button class="chip" type="button" data-val="100000">Rp 100rb</button>
+              <button class="chip" type="button" data-val="150000">Rp 150rb</button>
+              <button class="chip" type="button" data-val="250000">Rp 250rb</button>
+              <button class="chip" type="button" data-val="500000">Rp 500rb</button>
+              <button class="chip" type="button" data-val="1000000">Rp 1jt</button>
+              <button class="chip" type="button" data-val="2000000">Rp 2jt</button>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top: 16px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="inputNote" style="display:block; margin-bottom:7px;">Catatan Order / Produk (Opsional)</label>
+              <input id="inputNote" class="input-text" type="text" placeholder="Contoh: Top Up Saldo / Akun BM" maxlength="80" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="inputCustomer" style="display:block; margin-bottom:7px;">Nama Pelanggan (Opsional)</label>
+              <input id="inputCustomer" class="input-text" type="text" placeholder="Contoh: Kak Andi" maxlength="50" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 16px;">
+            <label for="inputFeeVal" style="display:block; margin-bottom:7px;">Biaya Layanan / Admin (Opsional)</label>
+            <div class="fee-row">
+              <select id="selectFeeType" class="select-box">
+                <option value="none">Tanpa Biaya</option>
+                <option value="fixed">Nominal (Rp)</option>
+                <option value="percent">Persentase (%)</option>
+              </select>
+              <input id="inputFeeVal" class="input-text" type="number" min="0" step="0.1" placeholder="0" disabled />
+            </div>
+            <div class="hint" id="feeHint">Biaya layanan digabung otomatis ke total Tag 54 agar 100% kompatibel di semua m-banking &amp; e-wallet Indonesia.</div>
+          </div>
+        </section>
+
+        <!-- Accordion: Ganti QRIS / Custom Logo -->
+        <details class="accordion">
+          <summary>⚙️ Pengaturan QRIS &amp; Logo Kustom (Opsional)</summary>
+          <div class="accordion-body">
+            <div class="field">
+              <div class="label-row">
+                <label>Sumber QRIS Statis Aktif</label>
+                <button class="btn-ghost" type="button" id="btnResetDefaultQris" style="padding:5px 10px; font-size:11.5px;">↺ Reset ke Default Laju Digital</button>
+              </div>
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="fileQris" accept="image/*" class="hidden" />
+                <p><strong>Klik unggah gambar QRIS</strong>, seret ke sini, atau tekan <strong>Ctrl+V</strong></p>
+                <small>Gunakan fitur ini hanya jika Anda ingin mengganti QRIS statis default sementara di browser ini.</small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputRawQris" style="display:block; margin-bottom:6px;">Atau Tempel Payload EMVCo Manual</label>
+              <div style="display:flex; gap:8px;">
+                <input id="inputRawQris" class="input-text mono" style="font-size:12px;" type="text" placeholder="000201010211..." />
+                <button class="btn btn-secondary" type="button" id="btnApplyRawQris" style="padding:10px 14px; white-space:nowrap;">Pakai</button>
+              </div>
+            </div>
+
+            <div class="field" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+              <div class="label-row">
+                <label>Logo Brand Kustom (PNG/JPG)</label>
+                <button class="btn-ghost" type="button" id="btnResetLogo" style="padding:5px 10px; font-size:11.5px;">↺ Logo Vektor Laju Digital</button>
+              </div>
+              <input type="file" id="fileLogo" accept="image/*" class="input-text" style="padding:8px;" />
+              <div class="hint">Logo default sudah menggunakan ikon resmi Laju Digital. Jika diunggah, logo PNG kustom akan tersimpan di browser Anda.</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Accordion: EMVCo TLV Inspector -->
+        <details class="accordion">
+          <summary>🔍 Inspektor EMVCo TLV &amp; Validasi CRC-16</summary>
+          <div class="accordion-body">
+            <div class="field">
+              <div class="label-row">
+                <label>Dynamic QRIS Payload Output</label>
+                <button class="btn-ghost" type="button" id="btnCopyRawOutput" style="padding:4px 10px; font-size:11.5px;">Salin String</button>
+              </div>
+              <textarea id="outputRawString" class="textarea-box mono" rows="3" readonly style="font-size:11.5px; color:#93C5FD;"></textarea>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="tlv-table">
+                <thead>
+                  <tr>
+                    <th style="width:58px;">Tag</th>
+                    <th style="width:150px;">Keterangan</th>
+                    <th>Nilai</th>
+                  </tr>
+                </thead>
+                <tbody id="tlvTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right Column: Live Branded Payment Card -->
+      <div class="sticky-col">
+        <div class="qris-card" id="livePaymentCard">
+          <div class="qris-card-head">
+            <div class="card-head-top">
+              <div class="card-brand">
+                <div class="card-logo-box" id="cardLogoWrap"></div>
+                <div>
+                  <div class="card-brand-name" id="cardBrandName">Laju Digital</div>
+                  <div class="card-brand-sub">Official Payment Gateway</div>
+                </div>
+              </div>
+              <div class="qris-pill"><span class="dot"></span> QRIS</div>
+            </div>
+          </div>
+
+          <div class="qris-card-body">
+            <div class="merchant-name" id="cardMerchantName">Laju Digital, Service</div>
+            <div class="merchant-meta" id="cardMerchantMeta">NMID: ID1026656793308 • Sleman</div>
+
+            <div class="amount-box">
+              <div class="amount-label" id="cardAmountLabel">Total Pembayaran</div>
+              <div class="amount-value" id="cardAmountValue">Rp 150.000</div>
+              <div class="amount-breakdown hidden" id="cardAmountBreakdown"></div>
+              <div class="note-tag hidden" id="cardNoteTag"></div>
+            </div>
+
+            <div class="qr-badge-mode" id="qrModeBadge">✓ QRIS Dinamis • Nominal Terkunci Otomatis</div>
+
+            <div>
+              <div class="qr-stage">
+                <canvas id="qrCanvas" width="260" height="260"></canvas>
+              </div>
+            </div>
+
+            <div class="supported-apps">
+              <strong>Scan &amp; Bayar dari aplikasi apa saja:</strong><br />
+              BCA • Mandiri • BRI • BNI • SeaBank • DANA • GoPay • OVO • ShopeePay • LinkAja
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Quick Share Buttons -->
+        <div class="action-grid">
+          <button class="btn btn-primary btn-full" type="button" id="btnCopyImage">
+            📋 Salin Gambar QR (Tempel WA)
+          </button>
+          <button class="btn btn-accent" type="button" id="btnDownloadPng">
+            ⬇ Unduh Kartu PNG
+          </button>
+          <button class="btn btn-emerald" type="button" id="btnCopyPayLink">
+            🔗 Salin Link Bayar
+          </button>
+          <button class="btn btn-secondary btn-full" type="button" id="btnCopyWaText">
+            💬 Salin Teks Tagihan WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CUSTOMER CHECKOUT VIEW ==================== -->
+    <div id="checkoutView" class="checkout-wrap hidden">
+      <div class="checkout-header-note">
+        <h1>Pembayaran QRIS Resmi</h1>
+        <p>Scan kode QR di bawah ini. Nominal sudah otomatis terisi sesuai tagihan Anda.</p>
+      </div>
+
+      <div class="qris-card">
+        <div class="qris-card-head">
+          <div class="card-head-top">
+            <div class="card-brand">
+              <div class="card-logo-box" id="coLogoWrap"></div>
+              <div>
+                <div class="card-brand-name" id="coBrandName">Laju Digital</div>
+                <div class="card-brand-sub">Official Payment Checkout</div>
+              </div>
+            </div>
+            <div class="qris-pill"><span class="dot"></span> QRIS</div>
+          </div>
+        </div>
+
+        <div class="qris-card-body">
+          <div class="merchant-name" id="coMerchantName">Laju Digital, Service</div>
+          <div class="merchant-meta" id="coMerchantMeta">NMID: ID1026656793308 • Sleman</div>
+
+          <div class="amount-box">
+            <div class="amount-label">Total yang Harus Dibayar</div>
+            <div class="amount-value" id="coAmountValue">Rp 0</div>
+            <div class="amount-breakdown hidden" id="coAmountBreakdown"></div>
+            <div class="note-tag hidden" id="coNoteTag"></div>
+          </div>
+
+          <div class="qr-badge-mode">✓ Nominal Terkunci Otomatis • Tanpa Salah Ketik</div>
+
+          <div>
+            <div class="qr-stage">
+              <canvas id="coQrCanvas" width="260" height="260"></canvas>
+            </div>
+          </div>
+
+          <div class="supported-apps">
+            <strong>Mendukung semua Bank &amp; E-Wallet berlogo QRIS:</strong><br />
+            BCA • Mandiri • BRI • BNI • SeaBank • DANA • GoPay • OVO • ShopeePay
+          </div>
+        </div>
+      </div>
+
+      <div class="action-grid" style="margin-top:16px;">
+        <button class="btn btn-primary btn-full" type="button" id="btnCoDownload">
+          ⬇ Simpan Gambar QRIS (PNG)
+        </button>
+        <a class="btn btn-emerald btn-full" id="btnCoWhatsapp" href="#" target="_blank" rel="noopener">
+          💬 Konfirmasi Pembayaran via WhatsApp
+        </a>
+      </div>
+
+      <div class="steps-box">
+        <h3>Cara Membayar:</h3>
+        <ol>
+          <li>Simpan gambar QRIS di atas atau langsung scan menggunakan kamera HP lain.</li>
+          <li>Buka aplikasi <strong>Mobile Banking</strong> atau <strong>E-Wallet</strong> (DANA, GoPay, OVO, ShopeePay, BCA, BRI, Mandiri, dll).</li>
+          <li>Pilih menu <strong>QRIS / Scan</strong> lalu unggah gambar dari galeri.</li>
+          <li>Pastikan nama merchant tertera <strong id="coStepMerchant">Laju Digital, Service</strong> dan nominal sudah sesuai, lalu selesaikan pembayaran.</li>
+          <li>Kirim bukti transfer melalui tombol WhatsApp di atas agar pesanan segera diproses.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="yearNow"></span> <strong>Laju Digital</strong> • Sistem QRIS Dinamis Berstandar EMVCo &amp; ASPI Indonesia.
+    <span id="footerAdminLinkWrap" class="hidden"> • <a href="?mode=admin">Mode Generator Admin</a></span>
+  </footer>
+
+  <!-- Fullscreen Cashier Modal -->
+  <div class="modal-backdrop" id="cashierModal">
+    <div class="cashier-box">
+      <button class="modal-close" type="button" id="btnCloseCashier">✕</button>
+      <div style="font-size:13px; font-weight:700; color:#2563EB; text-transform:uppercase; letter-spacing:0.06em;">Laju Digital • QRIS</div>
+      <div style="font-size:18px; font-weight:800; color:#0B1933; margin-top:2px;" id="cashierMerchant">Laju Digital, Service</div>
+      <div style="font-size:32px; font-weight:800; color:#0B1933; margin:10px 0 4px;" id="cashierAmount">Rp 150.000</div>
+      <div style="font-size:13px; color:#64748B; margin-bottom:14px;" id="cashierNote"></div>
+      <div class="qr-stage" style="margin-bottom:12px;">
+        <canvas id="cashierCanvas" width="300" height="300" style="width:280px; height:280px;"></canvas>
+      </div>
+      <div style="font-size:12px; color:#64748B;">Arahkan kamera aplikasi m-Banking / E-Wallet Anda ke kode QR di atas</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI UTAMA LAJU DIGITAL (SIAP DEPLOY GITHUB PAGES)
+       Ubah nomor WhatsApp jika ingin tombol konfirmasi langsung mengarah ke WA admin.
+       ========================================================================= */
+    const LAJU_CONFIG = {
+      BRAND_NAME: 'Laju Digital',
+      BRAND_TAGLINE: 'Laju Ads & Laju Pay • Pembayaran Resmi',
+      // QRIS Statis Resmi Laju Digital (Laju Digital, Service | NMID: ID1026656793308 | CRC: AB32)
+      STATIC_QRIS_PAYLOAD: '00020101021126570011ID.DANA.WWW011893600915303771559802090377155980303UMI51440014ID.CO.QRIS.WWW0215ID10266567933080303UMI5204899953033605802ID5921Laju Digital, Service6006Sleman6105555116304AB32',
+      // Isi format 628xxx tanpa tanda + atau spasi (contoh: '6281234567890'). Kosongkan jika ingin bebas pilih kontak WA.
+      WHATSAPP_NUMBER: '',
+      // Nominal awal saat admin membuka generator
+      DEFAULT_NOMINAL: 150000
+    };
+
+    const STORAGE_KEYS = {
+      CUSTOM_QRIS: 'laju_digital_custom_qris_v1',
+      CUSTOM_LOGO: 'laju_digital_custom_logo_v1'
+    };
+
+    // State Aplikasi
+    const state = {
+      basePayload: LAJU_CONFIG.STATIC_QRIS_PAYLOAD,
+      isCustomQris: false,
+      customLogoDataUrl: null,
+      nominal: LAJU_CONFIG.DEFAULT_NOMINAL,
+      feeType: 'none', // 'none' | 'fixed' | 'percent'
+      feeInput: 0,
+      feeAmount: 0,
+      totalAmount: LAJU_CONFIG.DEFAULT_NOMINAL,
+      note: '',
+      customer: '',
+      dynamicPayload: '',
+      merchantInfo: {
+        name: 'Laju Digital, Service',
+        city: 'Sleman',
+        nmid: 'ID1026656793308',
+        acquirer: 'DANA'
+      },
+      isCheckoutMode: false
+    };
+
+    /* =========================================================================
+       SVG LOGO RESMI LAJU DIGITAL (IKON KARTU MIRING -9 DEG + 3 STRIP WARNA)
+       ========================================================================= */
+    function getLajuLogoSvg() {
+      return `
+        <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Laju Digital Logo">
+          <g transform="rotate(-9 32 32)">
+            <rect x="6" y="13" width="52" height="38" rx="9" fill="#0B1933" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <rect x="13" y="21" width="38" height="6" rx="3" fill="#2563EB"/>
+            <rect x="13" y="30" width="30" height="6" rx="3" fill="#F43F7E"/>
+            <rect x="13" y="39" width="21" height="6" rx="3" fill="#F59E0B"/>
+            <circle cx="47" cy="42" r="4" fill="#F8FAFC" opacity="0.9"/>
+          </g>
+        </svg>`;
+    }
+
+    function renderLogos() {
+      const targets = ['headerLogoWrap', 'cardLogoWrap', 'coLogoWrap'];
+      targets.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.customLogoDataUrl) {
+          el.innerHTML = `<img src="${state.customLogoDataUrl}" alt="${LAJU_CONFIG.BRAND_NAME}" />`;
+        } else {
+          el.innerHTML = getLajuLogoSvg();
+        }
+      });
+    }
+
+    /* =========================================================================
+       ENGINE EMVCo QRIS DINAMIS (TLV PARSER + GENERATOR + CRC-16/CCITT-FALSE)
+       ========================================================================= */
+    const EMV_TAG_LABELS = {
+      '00': 'Payload Format',
+      '01': 'Point of Initiation (11=Statis, 12=Dinamis)',
+      '26': 'Merchant Account (Acquirer)',
+      '27': 'Merchant Account (Alt)',
+      '51': 'National Merchant ID (NMID)',
+      '52': 'Merchant Category Code',
+      '53': 'Currency (360 = IDR)',
+      '54': 'Transaction Amount (Nominal)',
+      '55': 'Tip / Fee Indicator',
+      '56': 'Fixed Fee',
+      '57': 'Percentage Fee',
+      '58': 'Country Code',
+      '59': 'Merchant Name',
+      '60': 'Merchant City',
+      '61': 'Postal Code',
+      '62': 'Additional Data Field',
+      '63': 'CRC-16/CCITT-FALSE'
+    };
+
+    function crc16CcittFalse(str) {
+      let crc = 0xFFFF;
+      const bytes = new TextEncoder().encode(str);
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= (bytes[i] << 8);
+        for (let bit = 0; bit < 8; bit++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function parseTLV(payload) {
+      const clean = (payload || '').trim();
+      const tags = [];
+      let i = 0;
+      while (i + 4 <= clean.length) {
+        const tag = clean.slice(i, i + 2);
+        const lenStr = clean.slice(i + 2, i + 4);
+        const len = parseInt(lenStr, 10);
+        if (isNaN(len) || i + 4 + len > clean.length) {
+          throw new Error('Format TLV QRIS tidak valid pada posisi ' + i);
+        }
+        const value = clean.slice(i + 4, i + 4 + len);
+        tags.push({ tag, len, value });
+        i += 4 + len;
+      }
+      if (tags.length === 0 || tags[0].tag !== '00') {
+        throw new Error('String bukan format QRIS / EMVCo yang valid.');
+      }
+      return tags;
+    }
+
+    function formatTLV(tag, value) {
+      const strVal = String(value);
+      const lenStr = String(strVal.length).padStart(2, '0');
+      return `${tag}${lenStr}${strVal}`;
+    }
+
+    function extractMerchantInfo(payload) {
+      const info = { name: 'Merchant QRIS', city: 'Indonesia', nmid: '-', acquirer: 'QRIS' };
+      try {
+        const tags = parseTLV(payload);
+        tags.forEach(({ tag, value }) => {
+          if (tag === '59') info.name = value;
+          if (tag === '60') info.city = value;
+          if (tag === '51') {
+            try {
+              const sub = parseTLV(value);
+              const nmidTag = sub.find((t) => t.tag === '02');
+              if (nmidTag) info.nmid = nmidTag.value;
+            } catch (_) {}
+          }
+          if (tag === '26' || tag === '27') {
+            try {
+              const sub = parseTLV(value);
+              const dom = sub.find((t) => t.tag === '00');
+              if (dom && dom.value) {
+                const parts = dom.value.split('.');
+                info.acquirer = parts.length >= 2 ? parts[1].toUpperCase() : dom.value;
+              }
+            } catch (_) {}
+          }
+        });
+      } catch (_) {}
+      return info;
+    }
+
+    function buildDynamicQRIS(staticPayload, totalAmount) {
+      const tags = parseTLV(staticPayload);
+      const amt = Math.round(Number(totalAmount) || 0);
+      const isDynamic = amt > 0;
+
+      // Filter out old dynamic/fee/crc tags
+      const filtered = tags.filter((t) => !['54', '55', '56', '57', '63'].includes(t.tag));
+
+      // Update Tag 01 (11 = static, 12 = dynamic)
+      const rebuilt = [];
+      let insertedAmount = false;
+
+      filtered.forEach((t) => {
+        if (t.tag === '01') {
+          rebuilt.push({ tag: '01', value: isDynamic ? '12' : '11' });
+        } else {
+          rebuilt.push({ tag: t.tag, value: t.value });
+        }
+        // Insert Tag 54 immediately after Tag 53 (Transaction Currency) per EMVCo standard
+        if (t.tag === '53' && isDynamic) {
+          rebuilt.push({ tag: '54', value: String(amt) });
+          insertedAmount = true;
+        }
+      });
+
+      if (isDynamic && !insertedAmount) {
+        rebuilt.push({ tag: '54', value: String(amt) });
+      }
+
+      const bodyWithoutCrc = rebuilt.map((t) => formatTLV(t.tag, t.value)).join('') + '6304';
+      const crc = crc16CcittFalse(bodyWithoutCrc);
+      return bodyWithoutCrc + crc;
+    }
+
+    /* =========================================================================
+       QR CODE RENDERING TO CANVAS (AUTO-VERSION, SUPER SHARP, ZERO OVERFLOW)
+       ========================================================================= */
+    function renderQrToCanvas(canvas, text, sizePx = 260) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = sizePx;
+      canvas.height = sizePx;
+
+      if (typeof qrcode === 'undefined') {
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(0, 0, sizePx, sizePx);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Memuat generator QR...', sizePx / 2, sizePx / 2);
+        return;
+      }
+
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+
+      const count = qr.getModuleCount();
+      const quietZone = 3;
+      const totalModules = count + quietZone * 2;
+      const cellSize = sizePx / totalModules;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, sizePx, sizePx);
+
+      ctx.fillStyle = '#0B1933';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            const x = Math.floor((c + quietZone) * cellSize);
+            const y = Math.floor((r + quietZone) * cellSize);
+            const w = Math.ceil((c + quietZone + 1) * cellSize) - x;
+            const h = Math.ceil((r + quietZone + 1) * cellSize) - y;
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       HIGH-RES EXPORT PAYMENT CARD (900 x 1200 PNG — ZERO CORS ISSUES)
+       ========================================================================= */
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawLajuCardLogoCanvas(ctx, cx, cy, scale = 1) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-9 * Math.PI / 180);
+      ctx.scale(scale, scale);
+
+      // Card body
+      drawRoundedRect(ctx, -28, -20, 56, 40, 9);
+      ctx.fillStyle = '#0B1933';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.stroke();
+
+      // 3 brand strips
+      drawRoundedRect(ctx, -20, -11, 40, 6, 3);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+
+      drawRoundedRect(ctx, -20, -2, 32, 6, 3);
+      ctx.fillStyle = '#F43F7E';
+      ctx.fill();
+
+      drawRoundedRect(ctx, -20, 7, 22, 6, 3);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fill();
+
+      // Dot accent
+      ctx.beginPath();
+      ctx.arc(16, 10, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    async function generateBrandedCardBlob() {
+      const W = 900;
+      const H = 1220;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // White card background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      // Deep Midnight Navy Header
+      const headH = 195;
+      const gradHead = ctx.createLinearGradient(0, 0, W, headH);
+      gradHead.addColorStop(0, '#0B1933');
+      gradHead.addColorStop(1, '#142C57');
+      ctx.fillStyle = gradHead;
+      ctx.fillRect(0, 0, W, headH);
+
+      // Brand Tri-color Gradient Strip
+      const gradBar = ctx.createLinearGradient(0, 0, W, 0);
+      gradBar.addColorStop(0, '#2563EB');
+      gradBar.addColorStop(0.5, '#F43F7E');
+      gradBar.addColorStop(1, '#F59E0B');
+      ctx.fillStyle = gradBar;
+      ctx.fillRect(0, headH, W, 10);
+
+      // Header Logo
+      if (state.customLogoDataUrl) {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            drawRoundedRect(ctx, 52, 54, 86, 86, 18);
+            ctx.fillStyle = 'rgba(255,255,255,0.10)';
+            ctx.fill();
+            ctx.drawImage(img, 60, 62, 70, 70);
+            resolve();
+          };
+          img.onerror = () => {
+            drawLajuCardLogoCanvas(ctx, 96, 98, 1.35);
+            resolve();
+          };
+          img.src = state.customLogoDataUrl;
+        });
+      } else {
+        drawRoundedRect(ctx, 50, 52, 90, 90, 20);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+        drawLajuCardLogoCanvas(ctx, 95, 97, 1.25);
+      }
+
+      // Header Brand Text
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(LAJU_CONFIG.BRAND_NAME, 162, 95);
+
+      ctx.fillStyle = '#93C5FD';
+      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Official QRIS Payment • Laju Pay', 162, 129);
+
+      // QRIS Pill on right
+      drawRoundedRect(ctx, W - 205, 68, 152, 56, 14);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(W - 172, 96, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#DC2626';
+      ctx.fill();
+      ctx.fillStyle = '#0B1933';
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('QRIS', W - 150, 105);
+
+      // Merchant Name & NMID
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0B1933';
+      ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.merchantInfo.name, W / 2, 265);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`NMID: ${state.merchantInfo.nmid}  •  ${state.merchantInfo.city}`, W / 2, 302);
+
+      // Amount Highlight Box
+      const boxY = 332;
+      const hasNote = Boolean(state.note || state.customer);
+      const boxH = hasNote ? 175 : 138;
+      drawRoundedRect(ctx, 70, boxY, W - 140, boxH, 24);
+      ctx.fillStyle = '#F0F6FF';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#BFDBFE';
+      ctx.stroke();
+
+      ctx.fillStyle = '#2563EB';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.totalAmount > 0 ? 'TOTAL PEMBAYARAN' : 'QRIS STATIS (INPUT NOMINAL MANUAL)', W / 2, boxY + 42);
+
+      ctx.fillStyle = '#0B1933';
+      ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.totalAmount > 0 ? formatRupiah(state.totalAmount) : 'Bebas Nominal', W / 2, boxY + 106);
+
+      if (hasNote) {
+        const metaLine = [state.customer ? `A/N ${state.customer}` : '', state.note].filter(Boolean).join(' • ');
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(metaLine.slice(0, 52), W / 2, boxY + 148);
+      }
+
+      // QR Code Frame
+      const qrSize = 480;
+      const qrY = boxY + boxH + 34;
+      const qrX = (W - qrSize) / 2;
+
+      drawRoundedRect(ctx, qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 28);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.stroke();
+
+      const tempQrCanvas = document.createElement('canvas');
+      renderQrToCanvas(tempQrCanvas, state.dynamicPayload, qrSize);
+      ctx.drawImage(tempQrCanvas, qrX, qrY, qrSize, qrSize);
+
+      // Footer Instructions
+      const footY = qrY + qrSize + 68;
+      ctx.fillStyle = '#047857';
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(
+        state.totalAmount > 0
+          ? '✓ Nominal otomatis terisi saat di-scan — Tidak perlu ketik manual'
+          : 'Silakan scan & masukkan nominal pembayaran di aplikasi Anda',
+        W / 2,
+        footY
+      );
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Support: BCA • Mandiri • BRI • BNI • SeaBank • DANA • GoPay • OVO • ShopeePay', W / 2, footY + 38);
+
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    /* =========================================================================
+       HELPERS & FORMATTING
+       ========================================================================= */
+    function formatRupiah(num) {
+      const n = Math.round(Number(num) || 0);
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function parseDigits(str) {
+      const cleaned = String(str || '').replace(/[^\d]/g, '');
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✓') {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<span style="color:#60A5FA; font-weight:800;">${icon}</span> <span>${msg}</span>`;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* =========================================================================
+       UPDATE UI & RE-RENDER QR
+       ========================================================================= */
+    function recalculateAndRender() {
+      // Calculate fee & total
+      let fee = 0;
+      if (state.nominal > 0) {
+        if (state.feeType === 'fixed') {
+          fee = Math.max(0, Math.round(Number(state.feeInput) || 0));
+        } else if (state.feeType === 'percent') {
+          fee = Math.max(0, Math.round(state.nominal * ((Number(state.feeInput) || 0) / 100)));
+        }
+      }
+      state.feeAmount = fee;
+      state.totalAmount = state.nominal > 0 ? state.nominal + fee : 0;
+
+      // Extract merchant metadata & build dynamic QRIS
+      state.merchantInfo = extractMerchantInfo(state.basePayload);
+      try {
+        state.dynamicPayload = buildDynamicQRIS(state.basePayload, state.totalAmount);
+      } catch (err) {
+        showToast('Payload QRIS tidak valid: ' + err.message, '⚠');
+        return;
+      }
+
+      const metaText = `NMID: ${state.merchantInfo.nmid} • ${state.merchantInfo.city}`;
+      const noteParts = [state.customer ? `A/N ${state.customer}` : '', state.note].filter(Boolean);
+      const noteCombined = noteParts.join(' • ');
+
+      // Update Admin Card
+      document.getElementById('cardMerchantName').textContent = state.merchantInfo.name;
+      document.getElementById('cardMerchantMeta').textContent = metaText;
+      document.getElementById('cardAmountLabel').textContent =
+        state.totalAmount > 0 ? 'Total Pembayaran' : 'Mode QRIS Statis';
+      document.getElementById('cardAmountValue').textContent =
+        state.totalAmount > 0 ? formatRupiah(state.totalAmount) : 'Bebas Nominal';
+
+      const breakdownEl = document.getElementById('cardAmountBreakdown');
+      if (state.feeAmount > 0 && state.nominal > 0) {
+        breakdownEl.textContent = `Subtotal ${formatRupiah(state.nominal)} + Biaya Layanan ${formatRupiah(state.feeAmount)}`;
+        breakdownEl.classList.remove('hidden');
+      } else {
+        breakdownEl.classList.add('hidden');
+      }
+
+      const noteTagEl = document.getElementById('cardNoteTag');
+      if (noteCombined) {
+        noteTagEl.textContent = '📝 ' + noteCombined;
+        noteTagEl.classList.remove('hidden');
+      } else {
+        noteTagEl.classList.add('hidden');
+      }
+
+      const badgeEl = document.getElementById('qrModeBadge');
+      if (state.totalAmount > 0) {
+        badgeEl.textContent = '✓ QRIS Dinamis • Nominal Terkunci Otomatis';
+        badgeEl.classList.remove('static');
+      } else {
+        badgeEl.textContent = 'ℹ QRIS Statis • Pelanggan Ketik Nominal Sendiri';
+        badgeEl.classList.add('static');
+      }
+
+      // Highlight active preset chip
+      document.querySelectorAll('#presetChips .chip').forEach((chip) => {
+        chip.classList.toggle('active', Number(chip.dataset.val) === state.nominal);
+      });
+
+      // Source pill
+      document.getElementById('qrisSourceLabel').textContent =
+        state.isCustomQris ? 'QRIS Kustom Aktif' : 'QRIS Resmi Laju Digital';
+
+      // Render QR on Admin canvas
+      renderQrToCanvas(document.getElementById('qrCanvas'), state.dynamicPayload, 260);
+
+      // Update Inspector
+      document.getElementById('outputRawString').value = state.dynamicPayload;
+      renderTlvTable(state.dynamicPayload);
+
+      // Update Checkout View (if active)
+      if (state.isCheckoutMode) {
+        document.getElementById('coMerchantName').textContent = state.merchantInfo.name;
+        document.getElementById('coMerchantMeta').textContent = metaText;
+        document.getElementById('coStepMerchant').textContent = state.merchantInfo.name;
+        document.getElementById('coAmountValue').textContent =
+          state.totalAmount > 0 ? formatRupiah(state.totalAmount) : 'Bebas Nominal';
+
+        const coBreak = document.getElementById('coAmountBreakdown');
+        if (state.feeAmount > 0 && state.nominal > 0) {
+          coBreak.textContent = `Subtotal ${formatRupiah(state.nominal)} + Biaya Layanan ${formatRupiah(state.feeAmount)}`;
+          coBreak.classList.remove('hidden');
+        } else {
+          coBreak.classList.add('hidden');
+        }
+
+        const coNote = document.getElementById('coNoteTag');
+        if (noteCombined) {
+          coNote.textContent = '📝 ' + noteCombined;
+          coNote.classList.remove('hidden');
+        } else {
+          coNote.classList.add('hidden');
+        }
+
+        renderQrToCanvas(document.getElementById('coQrCanvas'), state.dynamicPayload, 260);
+
+        const waMsg = [
+          `Halo Admin ${LAJU_CONFIG.BRAND_NAME}, saya sudah melakukan pembayaran via QRIS:`,
+          `• Nominal: *${formatRupiah(state.totalAmount)}*`,
+          state.customer ? `• Nama: ${state.customer}` : '',
+          state.note ? `• Order: ${state.note}` : '',
+          `Berikut saya lampirkan bukti transfernya.`
+        ].filter(Boolean).join('\n');
+
+        const waPhone = (LAJU_CONFIG.WHATSAPP_NUMBER || '').replace(/[^\d]/g, '');
+        const waUrl = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`
+          : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('btnCoWhatsapp').href = waUrl;
+      }
+    }
+
+    function renderTlvTable(payload) {
+      const tbody = document.getElementById('tlvTableBody');
+      if (!tbody) return;
+      try {
+        const tags = parseTLV(payload);
+        tbody.innerHTML = tags.map(({ tag, value }) => {
+          const desc = EMV_TAG_LABELS[tag] || 'EMVCo Field';
+          const highlight = tag === '54' || tag === '63' || tag === '01'
+            ? 'style="color:#6EE7B7; font-weight:700;"'
+            : '';
+          return `
+            <tr>
+              <td><span class="tag-pill mono">${tag}</span></td>
+              <td style="color:#CBD5E1;">${desc}</td>
+              <td class="tlv-val mono" ${highlight}>${value}</td>
+            </tr>`;
+        }).join('');
+      } catch (_) {
+        tbody.innerHTML = '<tr><td colspan="3">Gagal mengurai TLV</td></tr>';
+      }
+    }
+
+    /* =========================================================================
+       OPTIONAL: DECODE UPLOADED / PASTED QRIS IMAGE (MULTI-SCALE jsQR)
+       ========================================================================= */
+    function decodeQrisFromImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('File harus berupa gambar PNG/JPG', '⚠');
+        return;
+      }
+      if (typeof jsQR === 'undefined') {
+        showToast('Library pembaca QR sedang dimuat, coba sesaat lagi.', '⚠');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const scales = [1, 0.75, 0.5, 1.5];
+          let decoded = null;
+
+          for (const sc of scales) {
+            const w = Math.max(200, Math.round(img.width * sc));
+            const h = Math.max(200, Math.round(img.height * sc));
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const res = jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+            if (res && res.data) {
+              decoded = res.data.trim();
+              break;
+            }
+          }
+
+          if (!decoded) {
+            showToast('Kode QR tidak terbaca. Pastikan gambar jelas & tidak terpotong.', '⚠');
+            return;
+          }
+
+          try {
+            parseTLV(decoded);
+            state.basePayload = decoded;
+            state.isCustomQris = true;
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_QRIS, decoded);
+            document.getElementById('inputRawQris').value = decoded;
+            recalculateAndRender();
+            showToast(`QRIS berhasil dimuat: ${state.merchantInfo.name}`);
+          } catch (err) {
+            showToast('QR terbaca tetapi bukan format QRIS EMVCo.', '⚠');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =========================================================================
+       SHARE LINK & WHATSAPP MESSAGE BUILDERS
+       ========================================================================= */
+    function buildPaymentLink() {
+      const url = new URL(window.location.href);
+      url.search = '';
+      if (state.nominal > 0) url.searchParams.set('nominal', String(state.nominal));
+      if (state.feeType !== 'none' && state.feeInput > 0) {
+        url.searchParams.set('feeType', state.feeType);
+        url.searchParams.set('fee', String(state.feeInput));
+      }
+      if (state.note.trim()) url.searchParams.set('note', state.note.trim());
+      if (state.customer.trim()) url.searchParams.set('name', state.customer.trim());
+      return url.toString();
+    }
+
+    function buildWhatsappBillingText() {
+      const lines = [
+        `*TAGIHAN PEMBAYARAN — ${LAJU_CONFIG.BRAND_NAME.toUpperCase()}*`,
+        state.customer ? `Halo Kak *${state.customer}*, berikut rincian pembayaran Anda:` : `Halo Kak, berikut rincian pembayaran Anda:`,
+        '',
+        `• Merchant: *${state.merchantInfo.name}*`,
+        state.note ? `• Keterangan: ${state.note}` : '',
+        state.feeAmount > 0 ? `• Subtotal: ${formatRupiah(state.nominal)}` : '',
+        state.feeAmount > 0 ? `• Biaya Layanan: ${formatRupiah(state.feeAmount)}` : '',
+        `• *Total Bayar: ${state.totalAmount > 0 ? formatRupiah(state.totalAmount) : 'Sesuai Nominal'}*`,
+        '',
+        `Silakan scan QRIS yang kami kirimkan (nominal otomatis terisi) atau buka link pembayaran resmi berikut:`,
+        buildPaymentLink(),
+        '',
+        `Jika sudah transfer, mohon kirimkan bukti pembayarannya ya Kak. Terima kasih! 🙏`
+      ];
+      return lines.filter((line) => line !== '').join('\n');
+    }
+
+    async function downloadCardPng() {
+      try {
+        const blob = await generateBrandedCardBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const amtSlug = state.totalAmount > 0 ? `Rp${state.totalAmount}` : 'Statis';
+        a.href = url;
+        a.download = `QRIS-Laju-Digital-${amtSlug}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Kartu QRIS PNG berhasil diunduh!');
+      } catch (err) {
+        showToast('Gagal mengunduh gambar PNG.', '⚠');
+      }
+    }
+
+    async function copyCardImageToClipboard() {
+      try {
+        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+          await downloadCardPng();
+          showToast('Browser tidak mendukung salin gambar langsung — PNG otomatis diunduh.', 'ℹ');
+          return;
+        }
+        const blob = await generateBrandedCardBlob();
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Gambar QRIS disalin! Tinggal Ctrl+V langsung di WhatsApp.');
+      } catch (err) {
+        await downloadCardPng();
+        showToast('Izin clipboard dibatasi — kartu QRIS otomatis diunduh sebagai PNG.', 'ℹ');
+      }
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg);
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION & EVENT LISTENERS
+       ========================================================================= */
+    function init() {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+      document.getElementById('headerBrandName').textContent = LAJU_CONFIG.BRAND_NAME;
+      document.getElementById('headerBrandSub').textContent = LAJU_CONFIG.BRAND_TAGLINE;
+      document.getElementById('cardBrandName').textContent = LAJU_CONFIG.BRAND_NAME;
+      document.getElementById('coBrandName').textContent = LAJU_CONFIG.BRAND_NAME;
+
+      // Load saved custom logo / custom QRIS if any
+      const savedLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO);
+      if (savedLogo) state.customLogoDataUrl = savedLogo;
+      renderLogos();
+
+      const savedQris = localStorage.getItem(STORAGE_KEYS.CUSTOM_QRIS);
+      if (savedQris) {
+        try {
+          parseTLV(savedQris);
+          state.basePayload = savedQris;
+          state.isCustomQris = true;
+        } catch (_) {
+          localStorage.removeItem(STORAGE_KEYS.CUSTOM_QRIS);
+        }
+      }
+
+      // Check URL Parameters for Auto-Routing (Checkout Mode vs Admin Mode)
+      const params = new URLSearchParams(window.location.search);
+      const paramNominal = params.get('nominal') || params.get('amount');
+      const paramMode = params.get('mode');
+
+      if (paramNominal && paramMode !== 'admin') {
+        state.isCheckoutMode = true;
+        state.nominal = parseDigits(paramNominal);
+        state.note = (params.get('note') || '').slice(0, 80);
+        state.customer = (params.get('name') || '').slice(0, 50);
+        const ft = params.get('feeType');
+        const fv = parseFloat(params.get('fee') || '0');
+        if ((ft === 'fixed' || ft === 'percent') && fv > 0) {
+          state.feeType = ft;
+          state.feeInput = fv;
+        }
+
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('adminTopActions').classList.add('hidden');
+        document.getElementById('checkoutView').classList.remove('hidden');
+        document.getElementById('footerAdminLinkWrap').classList.remove('hidden');
+        document.getElementById('modeBadge').textContent = 'Checkout Resmi';
+        document.title = `${formatRupiah(state.nominal)} — Pembayaran QRIS ${LAJU_CONFIG.BRAND_NAME}`;
+      } else {
+        // Admin Mode
+        const inputNominal = document.getElementById('inputNominal');
+        inputNominal.value = state.nominal > 0 ? state.nominal.toLocaleString('id-ID') : '';
+      }
+
+      bindEvents();
+      recalculateAndRender();
+
+      // Re-render once CDN finishes loading if script loaded asynchronously
+      if (typeof qrcode === 'undefined') {
+        const retry = setInterval(() => {
+          if (typeof qrcode !== 'undefined') {
+            clearInterval(retry);
+            recalculateAndRender();
+          }
+        }, 120);
+        setTimeout(() => clearInterval(retry), 6000);
+      }
+    }
+
+    function bindEvents() {
+      const inputNominal = document.getElementById('inputNominal');
+      const inputNote = document.getElementById('inputNote');
+      const inputCustomer = document.getElementById('inputCustomer');
+      const selectFeeType = document.getElementById('selectFeeType');
+      const inputFeeVal = document.getElementById('inputFeeVal');
+
+      inputNominal.addEventListener('input', (e) => {
+        const val = parseDigits(e.target.value);
+        state.nominal = val;
+        e.target.value = val > 0 ? val.toLocaleString('id-ID') : '';
+        recalculateAndRender();
+      });
+
+      document.getElementById('btnClearNominal').addEventListener('click', () => {
+        state.nominal = 0;
+        inputNominal.value = '';
+        inputNominal.focus();
+        recalculateAndRender();
+      });
+
+      document.querySelectorAll('#presetChips .chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = Number(chip.dataset.val);
+          state.nominal = val;
+          inputNominal.value = val.toLocaleString('id-ID');
+          recalculateAndRender();
+        });
+      });
+
+      inputNote.addEventListener('input', (e) => {
+        state.note = e.target.value;
+        recalculateAndRender();
+      });
+
+      inputCustomer.addEventListener('input', (e) => {
+        state.customer = e.target.value;
+        recalculateAndRender();
+      });
+
+      selectFeeType.addEventListener('change', (e) => {
+        state.feeType = e.target.value;
+        inputFeeVal.disabled = state.feeType === 'none';
+        if (state.feeType === 'none') {
+          state.feeInput = 0;
+          inputFeeVal.value = '';
+        } else {
+          inputFeeVal.placeholder = state.feeType === 'percent' ? 'Contoh: 0.7' : 'Contoh: 2500';
+          inputFeeVal.focus();
+        }
+        recalculateAndRender();
+      });
+
+      inputFeeVal.addEventListener('input', (e) => {
+        state.feeInput = parseFloat(e.target.value) || 0;
+        recalculateAndRender();
+      });
+
+      // Share & Export Actions
+      document.getElementById('btnCopyImage').addEventListener('click', copyCardImageToClipboard);
+      document.getElementById('btnDownloadPng').addEventListener('click', downloadCardPng);
+      document.getElementById('btnCoDownload').addEventListener('click', downloadCardPng);
+
+      document.getElementById('btnCopyPayLink').addEventListener('click', () => {
+        copyText(buildPaymentLink(), 'Link bayar disalin! Siap kirim ke pelanggan.');
+      });
+
+      document.getElementById('btnCopyWaText').addEventListener('click', () => {
+        copyText(buildWhatsappBillingText(), 'Teks tagihan WhatsApp disalin!');
+      });
+
+      document.getElementById('btnCopyRawOutput').addEventListener('click', () => {
+        copyText(state.dynamicPayload, 'String payload QRIS Dinamis disalin!');
+      });
+
+      // Fullscreen Cashier Modal
+      const modal = document.getElementById('cashierModal');
+      document.getElementById('btnCashierTop').addEventListener('click', () => {
+        document.getElementById('cashierMerchant').textContent = state.merchantInfo.name;
+        document.getElementById('cashierAmount').textContent =
+          state.totalAmount > 0 ? formatRupiah(state.totalAmount) : 'Bebas Nominal';
+        const noteText = [state.customer ? `A/N ${state.customer}` : '', state.note].filter(Boolean).join(' • ');
+        document.getElementById('cashierNote').textContent = noteText || `NMID: ${state.merchantInfo.nmid}`;
+        renderQrToCanvas(document.getElementById('cashierCanvas'), state.dynamicPayload, 300);
+        modal.classList.add('open');
+      });
+
+      document.getElementById('btnCloseCashier').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      // Optional Custom QRIS Upload / Drop / Paste
+      const dropzone = document.getElementById('dropzone');
+      const fileQris = document.getElementById('fileQris');
+      dropzone.addEventListener('click', () => fileQris.click());
+      fileQris.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) decodeQrisFromImageFile(e.target.files[0]);
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          decodeQrisFromImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      window.addEventListener('paste', (e) => {
+        if (state.isCheckoutMode) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            decodeQrisFromImageFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      document.getElementById('btnApplyRawQris').addEventListener('click', () => {
+        const raw = document.getElementById('inputRawQris').value.trim();
+        if (!raw) return;
+        try {
+          parseTLV(raw);
+          state.basePayload = raw;
+          state.isCustomQris = true;
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_QRIS, raw);
+          recalculateAndRender();
+          showToast('Payload QRIS kustom berhasil diterapkan!');
+        } catch (err) {
+          showToast(err.message, '⚠');
+        }
+      });
+
+      document.getElementById('btnResetDefaultQris').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_QRIS);
+        state.basePayload = LAJU_CONFIG.STATIC_QRIS_PAYLOAD;
+        state.isCustomQris = false;
+        document.getElementById('inputRawQris').value = '';
+        recalculateAndRender();
+        showToast('Dikembalikan ke QRIS default Laju Digital.');
+      });
+
+      // Optional Custom Logo Upload
+      document.getElementById('fileLogo').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.customLogoDataUrl = ev.target.result;
+          try { localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, ev.target.result); } catch (_) {}
+          renderLogos();
+          showToast('Logo kustom diterapkan!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btnResetLogo').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+        state.customLogoDataUrl = null;
+        document.getElementById('fileLogo').value = '';
+        renderLogos();
+        showToast('Kembali menggunakan logo vektor Laju Digital.');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
